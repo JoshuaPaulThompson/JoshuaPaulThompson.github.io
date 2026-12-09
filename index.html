@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joshua Thompson — Cybersecurity & Digital Forensics</title>
+  <title>Joshua Thompson | Entry-Level Cybersecurity & Digital Forensics</title>
+  <meta name="description" content="Joshua Thompson is an Information Technology graduate focused on cybersecurity, SOC analysis, incident response, and digital forensics. Explore projects, technical skills, and credentials." />
+  <meta name="theme-color" content="#050a0f" />
+  <meta property="og:title" content="Joshua Thompson | Cybersecurity & Digital Forensics" />
+  <meta property="og:description" content="Cybersecurity and digital forensics portfolio featuring hands-on projects, technical skills, and professional experience." />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
@@ -25,7 +30,75 @@
       --amber:   #ffb830;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 10000;
+      padding: 10px 14px;
+      background: var(--signal);
+      color: var(--void);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    .section-intro {
+      max-width: 720px;
+      margin: -34px 0 36px;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .skill-level {
+      display: block;
+      margin-top: 16px;
+      color: var(--dim);
+      font: 10px 'Share Tech Mono', monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .project-detail {
+      margin: 0 0 16px 18px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .project-detail li { margin: 4px 0; padding-left: 3px; }
+    .cert-note {
+      margin-top: 24px;
+      max-width: 760px;
+      color: var(--dim);
+      font-size: 13px;
+    }
+    .resume-note {
+      color: var(--dim);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+    .hero-availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 24px;
+      color: var(--pulse);
+      font: 10px 'Share Tech Mono', monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero-availability::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--pulse);
+      box-shadow: 0 0 9px var(--pulse);
+    }
+    .project-link:focus-visible { color: var(--signal); }
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 86px; }
+    }
 
     body {
       background: var(--void);
@@ -766,13 +839,15 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <!-- SEEKING BANNER -->
   <div class="seeking-banner">
     🟢 Actively Seeking <span>·</span> SOC Analyst &nbsp;|&nbsp; Junior Forensics Investigator &nbsp;|&nbsp; Incident Response <span>·</span> Greater Philadelphia, NJ &amp; DE &amp; Remote
   </div>
 
   <!-- MOBILE MENU DRAWER -->
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
     <a href="#skills" onclick="closeMenu()">Skills</a>
     <a href="#projects" onclick="closeMenu()">Projects</a>
     <a href="#certs" onclick="closeMenu()">Certs</a>
@@ -790,30 +865,33 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false" type="button">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
+  <main id="main-content">
   <!-- HERO -->
-  <section id="hero">
+  <section id="hero" aria-labelledby="hero-heading">
     <div class="hero-eyebrow">
-      <span class="live-dot">Open to opportunities</span>
+      <span class="live-dot">Open to entry-level opportunities</span>
     </div>
 
     <!-- Headshot -->
-    <img src="headshot.png" alt="Joshua Thompson" class="hero-photo" />
+    <img src="headshot.png" alt="Portrait of Joshua Thompson" class="hero-photo" loading="eager" />
 
-    <h1 class="hero-name">
+    <h1 class="hero-name" id="hero-heading">
       Joshua<br>Thompson<span class="accent">.</span>
     </h1>
-    <p class="hero-role" id="typing-role"></p>
+    <p class="hero-role" id="typing-role" aria-label="Cybersecurity and digital forensics"></p>
+    <p class="hero-availability">Seeking entry-level roles · Philadelphia area &amp; remote</p>
     <p class="hero-bio">
-      B.S. Information Technology graduate from Kent State University with a 3.89 GPA and a concentration in Cybersecurity &amp; Forensics. I bring hands-on lab experience in incident response, vulnerability analysis, and defensive security — backed by strong operational leadership and an eye for detail honed across years of managing complex, high-accountability environments.
+      Information Technology graduate from Kent State University (3.89 GPA), concentrated in Cybersecurity &amp; Forensics. My background combines academic security work and hands-on projects in network traffic analysis, digital forensics, security monitoring, and vulnerability research with years of operations leadership and technical troubleshooting. I’m looking for an opportunity to contribute, keep learning, and grow with a security or IT team.
     </p>
     <div class="hero-cta">
-      <a href="#projects" class="btn-primary">View Work</a>
-      <a href="mailto:jpthompson264@gmail.com" class="btn-secondary">Get in Touch</a>
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="Joshua_Thompson_Resume_2026.pdf" class="btn-secondary" target="_blank" rel="noopener">Download Resume</a>
+      <a href="mailto:jpthompson264@gmail.com" class="btn-secondary">Contact Me</a>
     </div>
 
     <div class="status-bar">
@@ -836,71 +914,70 @@
   <section id="skills">
     <div class="section-label">// 01 — Capabilities</div>
     <h2 class="section-title">Technical Arsenal</h2>
+    <p class="section-intro">A practical snapshot of the tools and areas I have worked with through coursework, labs, and personal projects. I aim to be clear about what I have used rather than imply professional production experience.</p>
     <div class="skills-grid">
       <div class="skill-card">
         <span class="skill-icon">🔬</span>
         <div class="skill-name">Digital Forensics</div>
-        <p class="skill-desc">Disk imaging, file carving, timeline reconstruction, and chain-of-custody evidence handling for criminal and civil investigations.</p>
+        <p class="skill-desc">Academic and lab exposure to examining digital evidence, reviewing artifacts, and supporting structured investigations.</p>
         <div class="skill-tags">
           <span class="tag sig">Autopsy</span>
           <span class="tag sig">FTK Imager</span>
-          <span class="tag">Volatility</span>
-          <span class="tag">Sleuth Kit</span>
         </div>
+        <span class="skill-level">Coursework / lab experience</span>
       </div>
       <div class="skill-card">
         <span class="skill-icon">🛡️</span>
-        <div class="skill-name">Threat Detection & SIEM</div>
-        <p class="skill-desc">Log aggregation, anomaly detection, and alert triage using SIEM platforms. Experienced with MITRE ATT&amp;CK framework mapping.</p>
+        <div class="skill-name">Security Monitoring</div>
+        <p class="skill-desc">Foundational experience reviewing security data and understanding how monitoring tools support alert investigation and defensive operations.</p>
         <div class="skill-tags">
           <span class="tag sig">Splunk</span>
-          <span class="tag sig">Elastic SIEM</span>
-          <span class="tag">Suricata</span>
-          <span class="tag">Zeek</span>
         </div>
-      </div>
-      <div class="skill-card">
-        <span class="skill-icon">🧬</span>
-        <div class="skill-name">Malware Analysis</div>
-        <p class="skill-desc">Static and dynamic analysis of suspicious binaries in sandboxed environments. Behavioral fingerprinting and IOC extraction.</p>
-        <div class="skill-tags">
-          <span class="tag sig">Ghidra</span>
-          <span class="tag sig">x64dbg</span>
-          <span class="tag">Cuckoo</span>
-          <span class="tag">YARA</span>
-        </div>
+        <span class="skill-level">Coursework / hands-on exposure</span>
       </div>
       <div class="skill-card">
         <span class="skill-icon">🌐</span>
-        <div class="skill-name">Network Forensics</div>
-        <p class="skill-desc">Packet capture analysis, protocol dissection, and traffic-based incident reconstruction from PCAP data.</p>
+        <div class="skill-name">Network Analysis</div>
+        <p class="skill-desc">Packet capture review, network troubleshooting, traffic inspection, and basic network scanning in learning environments.</p>
         <div class="skill-tags">
           <span class="tag sig">Wireshark</span>
-          <span class="tag sig">NetworkMiner</span>
-          <span class="tag">tcpdump</span>
-          <span class="tag">Nmap</span>
+          <span class="tag sig">Nmap</span>
         </div>
-      </div>
-      <div class="skill-card">
-        <span class="skill-icon">💾</span>
-        <div class="skill-name">Memory Forensics</div>
-        <p class="skill-desc">RAM acquisition and analysis — process injection detection, credential extraction artifacts, and rootkit identification.</p>
-        <div class="skill-tags">
-          <span class="tag sig">Volatility 3</span>
-          <span class="tag">WinPmem</span>
-          <span class="tag">Rekall</span>
-        </div>
+        <span class="skill-level">Coursework / project experience</span>
       </div>
       <div class="skill-card">
         <span class="skill-icon">⚙️</span>
-        <div class="skill-name">Scripting & Automation</div>
-        <p class="skill-desc">Building tooling for log parsing, IOC enrichment pipelines, and automated evidence collection using Python and Bash.</p>
+        <div class="skill-name">Scripting &amp; Command Line</div>
+        <p class="skill-desc">Programming and command-line work to automate basic tasks, inspect data, and support troubleshooting.</p>
         <div class="skill-tags">
           <span class="tag sig">Python</span>
-          <span class="tag sig">Bash</span>
           <span class="tag">PowerShell</span>
-          <span class="tag">STIX/TAXII</span>
+          <span class="tag">Linux CLI</span>
+          <span class="tag">C#</span>
         </div>
+        <span class="skill-level">Coursework / project experience</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🚨</span>
+        <div class="skill-name">Security Fundamentals</div>
+        <p class="skill-desc">Foundational work involving incident response concepts, vulnerability research, defensive controls, and technical documentation.</p>
+        <div class="skill-tags">
+          <span class="tag">Incident Response</span>
+          <span class="tag">CVE Research</span>
+          <span class="tag">Security Documentation</span>
+        </div>
+        <span class="skill-level">Academic / lab experience</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🧰</span>
+        <div class="skill-name">IT Operations &amp; Troubleshooting</div>
+        <p class="skill-desc">Operational leadership, systematic problem-solving, process improvement, inventory systems, and practical technical support.</p>
+        <div class="skill-tags">
+          <span class="tag">Troubleshooting</span>
+          <span class="tag">Root-Cause Analysis</span>
+          <span class="tag">Process Improvement</span>
+        </div>
+        <span class="skill-level">Professional experience</span>
       </div>
     </div>
   </section>
@@ -909,17 +986,18 @@
   <section id="projects">
     <div class="section-label">// 02 — Work</div>
     <h2 class="section-title">Selected Projects</h2>
+    <p class="section-intro">Selected academic and personal work. Each project is described at the level supported by the work completed; coursework and independent projects are identified as such.</p>
     <div class="projects-list">
 
       <div class="project-item">
         <div class="project-num">001</div>
         <div class="project-body">
           <div class="project-title">PCAP IOC Extractor — Python Network Forensics Tool</div>
-          <p class="project-desc">Built a Python command-line tool from scratch using Scapy to parse raw packet captures and automatically extract indicators of compromise: top talkers, DNS queries, HTTP requests, suspicious port activity, port scanning behavior, and C2 beaconing patterns. Ran it against a real traffic capture and identified an active <strong style="color:var(--white)">NetSupport Manager RAT infection</strong> — 273 disguised C2 beacon requests from an infected host to an external server — fully automated, without manual packet-by-packet review.</p>
+          <p class="project-desc">Built a Python command-line tool using Scapy to parse packet captures and summarize potential indicators for investigation, including top talkers, DNS queries, HTTP requests, unusual port activity, scanning patterns, and repeated connection behavior. During analysis of a sample capture, the tool flagged 273 requests with patterns worth investigating for possible NetSupport Manager command-and-control activity. These are suspicious indicators for follow-up validation, not by themselves proof of a confirmed infection.</p>
           <div class="project-meta">
             <span class="badge">Python</span>
             <span class="badge">Scapy</span>
-            <span class="badge alert-badge">RAT / C2 Detection</span>
+            <span class="badge alert-badge">Suspicious Traffic Analysis</span>
             <span class="badge">Network Forensics</span>
             <span class="badge pulse-badge">Personal Project</span>
           </div>
@@ -931,12 +1009,12 @@
         <div class="project-num">002</div>
         <div class="project-body">
           <div class="project-title">Department of Defense Cyber Sentinel Challenge — CTF</div>
-          <p class="project-desc">Competed in the official DoD-hosted Cyber Sentinel Skills Challenge, placing <strong style="color:var(--white)">327th out of 2,155 participants</strong> nationwide. Applied hands-on skills across security domains including forensics, network analysis, and vulnerability exploitation in a timed competitive environment.</p>
+          <p class="project-desc">Competed in the official DoD-hosted Cyber Sentinel Skills Challenge, placing <strong style="color:var(--white)">327th out of 2,155 participants</strong> nationwide. Participated in a timed, security-focused challenge and finished 327th among 2,155 participants. The result reflects competitive problem-solving and continued engagement with practical cybersecurity challenges.</p>
           <div class="project-meta">
             <span class="badge alert-badge">DoD Official CTF</span>
             <span class="badge">Competitive Security</span>
             <span class="badge">Forensics</span>
-            <span class="badge amber-badge">Top 15% — 327 / 2,155</span>
+            <span class="badge amber-badge">327 / 2,155 participants</span>
           </div>
         </div>
       </div>
@@ -950,7 +1028,7 @@
             <span class="badge">Incident Response</span>
             <span class="badge">CVE Analysis</span>
             <span class="badge">PowerShell</span>
-            <span class="badge pulse-badge">Kent State — Ongoing</span>
+            <span class="badge pulse-badge">Kent State coursework</span>
           </div>
         </div>
       </div>
@@ -973,7 +1051,7 @@
         <div class="project-num">005</div>
         <div class="project-body">
           <div class="project-title">Zooniverse Research Contributor</div>
-          <p class="project-desc">Completed 300+ verified data classifications supporting large-scale academic datasets on Zooniverse.org. Applied critical thinking, pattern recognition, and data validation to ensure accuracy — directly building skills in digital forensics documentation and data integrity.</p>
+          <p class="project-desc">Completed more than 300 research data classifications on Zooniverse.org. This work required careful attention to task criteria, consistent review, pattern recognition, and accurate data submission.</p>
           <div class="project-meta">
             <span class="badge">Data Validation</span>
             <span class="badge">Research</span>
@@ -1002,18 +1080,13 @@
   <section id="certs">
     <div class="section-label">// 03 — Credentials</div>
     <h2 class="section-title">Certifications</h2>
+    <p class="section-intro">Earned credentials are listed separately from an exam I am preparing to take. Security+ is not yet a completed certification.</p>
     <div class="certs-grid">
       <div class="cert-card">
-        <span class="cert-status exam-ready">Exam Ready</span>
+        <span class="cert-status in-progress">Preparing</span>
         <div class="cert-org">CompTIA</div>
-        <div class="cert-name">Security+</div>
-        <div class="cert-year">Target: 2026</div>
-      </div>
-      <div class="cert-card">
-        <span class="cert-status exam-ready">Exam Ready</span>
-        <div class="cert-org">CompTIA</div>
-        <div class="cert-name">CySA+</div>
-        <div class="cert-year">Target: 2026</div>
+        <div class="cert-name">Security+ (SY0-701)</div>
+        <div class="cert-year">Exam not yet taken</div>
       </div>
       <div class="cert-card">
         <span class="cert-status earned">Earned</span>
@@ -1034,6 +1107,7 @@
   <section id="experience">
     <div class="section-label">// 04 — History</div>
     <h2 class="section-title">Experience &amp; Education</h2>
+    <p class="section-intro">My education provides the cybersecurity foundation; my professional background adds years of responsibility, troubleshooting, team coordination, and process improvement.</p>
     <div class="timeline">
 
       <div class="timeline-item">
@@ -1064,16 +1138,18 @@
   <section id="contact">
     <div class="section-label">// 05 — Connect</div>
     <h2 class="section-title">Let's Work Together</h2>
-    <p class="contact-intro">Looking for internships, entry-level analyst roles, or forensics opportunities. Always open to collaborating on CTFs and research.</p>
+    <p class="contact-intro">I am seeking an entry-level opportunity in cybersecurity, a SOC, digital forensics, or IT where I can contribute my technical foundation, bring a strong work ethic, and continue building hands-on experience with a team. I am open to roles in the Greater Philadelphia area, New Jersey, Delaware, and remote.</p>
     <a href="mailto:jpthompson264@gmail.com" class="contact-email">jpthompson264@gmail.com</a>
     <div class="contact-links">
       <a href="https://www.linkedin.com/in/joshuapthompson/" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
       <a href="https://github.com/JoshuaPaulThompson" target="_blank" rel="noopener" class="contact-link">GitHub</a>
       <a href="https://profile.hackthebox.com/profile/019eb343-d16b-72b7-9054-54bfa65b6443" target="_blank" rel="noopener" class="contact-link">HackTheBox</a>
       <a href="https://tryhackme.com/p/jpthompson264" target="_blank" rel="noopener" class="contact-link">TryHackMe</a>
-      <a href="https://joshuapaulthompson.github.io/Joshua_Thompson_Resume_2026.pdf" target="_blank" rel="noopener" class="contact-link">Download CV</a>
+      <a href="Joshua_Thompson_Resume_2026.pdf" target="_blank" rel="noopener" class="contact-link">Download Resume</a>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -1089,52 +1165,77 @@
   </footer>
 
   <script>
-    // Hamburger menu
+    // Accessible mobile navigation
     const toggle = document.getElementById('navToggle');
-    const menu   = document.getElementById('mobileMenu');
-    toggle.addEventListener('click', () => {
-      toggle.classList.toggle('open');
-      menu.classList.toggle('open');
-      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
-    });
-    function closeMenu() {
-      toggle.classList.remove('open');
-      menu.classList.remove('open');
-      document.body.style.overflow = '';
+    const menu = document.getElementById('mobileMenu');
+
+    function setMenuOpen(open) {
+      toggle.classList.toggle('open', open);
+      menu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      menu.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
     }
 
-    // Typing animation for hero role
+    toggle.addEventListener('click', () => {
+      setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    function closeMenu() {
+      setMenuOpen(false);
+    }
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    // Lightweight role rotation; use static text when reduced motion is preferred.
     const roles = [
-      "Cybersecurity Analyst",
-      "Digital Forensics Investigator",
-      "Incident Responder",
-      "SOC Analyst"
+      'Entry-Level Cybersecurity',
+      'Digital Forensics',
+      'SOC / Security Operations',
+      'Incident Response'
     ];
     const el = document.getElementById('typing-role');
-    let roleIndex = 0, charIndex = 0, deleting = false;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function type() {
-      const current = roles[roleIndex];
-      if (!deleting) {
-        el.innerHTML = current.slice(0, charIndex++) + '<span class="cursor"></span>';
-        if (charIndex > current.length) {
-          deleting = true;
-          setTimeout(type, 1800);
-          return;
+    if (reduceMotion) {
+      el.textContent = 'Cybersecurity · Digital Forensics · IT';
+    } else {
+      let roleIndex = 0, charIndex = 0, deleting = false;
+
+      function type() {
+        const current = roles[roleIndex];
+        el.textContent = current.slice(0, charIndex);
+        if (!deleting) {
+          charIndex++;
+          if (charIndex > current.length) {
+            deleting = true;
+            setTimeout(type, 1600);
+            return;
+          }
+        } else {
+          charIndex--;
+          if (charIndex < 0) {
+            deleting = false;
+            charIndex = 0;
+            roleIndex = (roleIndex + 1) % roles.length;
+            setTimeout(type, 350);
+            return;
+          }
         }
-      } else {
-        el.innerHTML = current.slice(0, charIndex--) + '<span class="cursor"></span>';
-        if (charIndex < 0) {
-          deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          charIndex = 0;
-          setTimeout(type, 400);
-          return;
-        }
+        setTimeout(type, deleting ? 35 : 60);
       }
-      setTimeout(type, deleting ? 40 : 65);
+      type();
     }
-    type();
   </script>
 </body>
 </html>
